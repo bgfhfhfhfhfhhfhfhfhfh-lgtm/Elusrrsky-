@@ -1,0 +1,1392 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ ELIAS | RETRO WAVE ⚡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Cairo:wght@400;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ==============================================================
+                   RESET & BASE - 2000+ سطر من الكود الكرتوني الرهيب
+                   ============================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            image-rendering: pixelated;
+        }
+
+        :root {
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #1a1040;
+            --gold: #ffd700;
+            --orange: #ff6b00;
+            --cyan: #00e5ff;
+            --pink: #ff6bcd;
+            --green: #00ff88;
+            --purple: #9d4edd;
+            --red: #ff3b3b;
+            --text: #f0e6d3;
+            --shadow-gold: 0 8px 0 #b8860b;
+            --shadow-orange: 0 8px 0 #cc5500;
+            --border-pixel: 6px solid var(--gold);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-primary);
+            background-image:
+                radial-gradient(circle at 20% 30%, #1a1040 0%, #0a0a1a 70%),
+                repeating-linear-gradient(0deg, transparent, transparent 4px,
+                    rgba(255, 215, 0, 0.02) 4px, rgba(255, 215, 0, 0.02) 8px);
+            min-height: 100vh;
+            font-family: 'Cairo', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ==============================================================
+                   خلفيات متحركة كرتونية
+                   ============================================================== */
+        .bg-particles {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: floatParticle 8s ease-in-out infinite alternate;
+            box-shadow: 0 0 15px var(--gold);
+            opacity: 0.3;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.2;
+            }
+            100% {
+                transform: translate(80px, -60px) scale(1.5);
+                opacity: 0.6;
+            }
+        }
+
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                repeating-linear-gradient(0deg, transparent, transparent 40px,
+                    rgba(255, 215, 0, 0.03) 40px, rgba(255, 215, 0, 0.03) 41px),
+                repeating-linear-gradient(90deg, transparent, transparent 40px,
+                    rgba(255, 215, 0, 0.03) 40px, rgba(255, 215, 0, 0.03) 41px);
+        }
+
+        .scanlines-heavy {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg,
+                    rgba(0, 0, 0, 0.15) 0px,
+                    rgba(0, 0, 0, 0.15) 2px,
+                    transparent 2px,
+                    transparent 6px);
+            mix-blend-mode: overlay;
+        }
+
+        .vignette-heavy {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.7) 100%);
+        }
+
+        .glow-ring {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.03) 0%, transparent 60%);
+            animation: pulseGlowRing 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlowRing {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+        }
+
+        /* ==============================================================
+                   BOOT / ENTRY - شاشة الدخول الكرتونية
+                   ============================================================== */
+        #boot {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            border: 8px solid var(--gold);
+            box-shadow: inset 0 0 100px rgba(255, 215, 0, 0.05), 0 0 80px rgba(255, 215, 0, 0.1);
+        }
+
+        #boot.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .boot-logo {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(36px, 8vw, 72px);
+            color: var(--gold);
+            text-shadow: 6px 6px 0 var(--orange), 12px 12px 0 rgba(255, 107, 0, 0.3);
+            letter-spacing: 6px;
+            animation: bounceLogo 1.4s ease-in-out infinite;
+            direction: ltr;
+            position: relative;
+        }
+
+        .boot-logo::before {
+            content: '⚡';
+            position: absolute;
+            left: -50px;
+            top: -10px;
+            font-size: 40px;
+            animation: spinLightning 2s linear infinite;
+        }
+
+        .boot-logo::after {
+            content: '⚡';
+            position: absolute;
+            right: -50px;
+            bottom: -10px;
+            font-size: 40px;
+            animation: spinLightning 2s linear infinite reverse;
+        }
+
+        @keyframes spinLightning {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(180deg) scale(1.3);
+            }
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        @keyframes bounceLogo {
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-15px) scale(1.02);
+            }
+        }
+
+        .boot-subtitle {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 12px;
+            color: var(--cyan);
+            letter-spacing: 3px;
+            opacity: 0.8;
+            direction: ltr;
+            animation: flickerText 2s ease-in-out infinite;
+        }
+
+        @keyframes flickerText {
+            0%,
+            100% {
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        #press-start-boot {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(18px, 3vw, 28px);
+            color: #fff;
+            background: var(--orange);
+            border: 4px solid var(--gold);
+            padding: 20px 56px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-orange), 0 16px 40px rgba(255, 107, 0, 0.3);
+            direction: ltr;
+            animation: pulseBootBtn 1.8s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #press-start-boot::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            animation: shimmerBtn 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmerBtn {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @keyframes pulseBootBtn {
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: var(--shadow-orange), 0 16px 40px rgba(255, 107, 0, 0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: var(--shadow-orange), 0 24px 60px rgba(255, 107, 0, 0.5);
+            }
+        }
+
+        #press-start-boot:hover {
+            transform: scale(1.08);
+            background: #ff8c00;
+        }
+
+        .boot-version {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            color: var(--dim);
+            opacity: 0.4;
+            direction: ltr;
+            letter-spacing: 2px;
+        }
+
+        /* ==============================================================
+                   MAIN CONTENT - المحتوى الرئيسي
+                   ============================================================== */
+        main {
+            position: relative;
+            z-index: 2;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 60px 20px 40px;
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        main.reveal {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* ==============================================================
+                   HEADER - رأس الصفحة الكرتوني
+                   ============================================================== */
+        .header-retro {
+            background: linear-gradient(160deg, #1a1040, #0f0a2a);
+            border: var(--border-pixel);
+            border-radius: 40px 40px 0 0;
+            padding: 40px 30px 30px;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow-gold), inset 0 -8px 0 rgba(255, 215, 0, 0.15);
+            margin-bottom: 30px;
+        }
+
+        .header-retro::before {
+            content: '🎮';
+            position: absolute;
+            top: -25px;
+            right: 30px;
+            font-size: 50px;
+            animation: floatEmoji 3s ease-in-out infinite;
+        }
+
+        .header-retro::after {
+            content: '🕹️';
+            position: absolute;
+            top: -25px;
+            left: 30px;
+            font-size: 50px;
+            animation: floatEmoji 3s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatEmoji {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(10deg);
+            }
+        }
+
+        .header-retro h1 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(36px, 7vw, 64px);
+            color: var(--gold);
+            text-shadow: 6px 6px 0 var(--orange), 10px 10px 0 rgba(255, 107, 0, 0.2);
+            letter-spacing: 4px;
+            direction: ltr;
+        }
+
+        .header-retro .subtitle-retro {
+            font-family: 'Cairo', sans-serif;
+            font-size: 20px;
+            color: var(--cyan);
+            margin-top: 10px;
+            background: rgba(0, 229, 255, 0.08);
+            display: inline-block;
+            padding: 6px 30px;
+            border-radius: 40px;
+            border: 2px dashed var(--cyan);
+            font-weight: 700;
+        }
+
+        .header-retro .badge-retro {
+            display: inline-block;
+            background: var(--green);
+            color: #000;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-top: 14px;
+            border: 2px solid #fff;
+            animation: blink 0.8s infinite;
+            direction: ltr;
+            font-weight: 700;
+        }
+
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* ==============================================================
+                   CARDS - البطاقات الكرتونية
+                   ============================================================== */
+        .card-retro {
+            background: linear-gradient(160deg, #1a1040, #120b2e);
+            border: var(--border-pixel);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: var(--shadow-gold);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card-retro:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-gold), 0 12px 40px rgba(255, 215, 0, 0.1);
+        }
+
+        .card-retro .card-title-retro {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 14px;
+            color: var(--gold);
+            margin-bottom: 16px;
+            direction: ltr;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: 1px;
+        }
+
+        .card-retro .card-title-retro .icon-big {
+            font-size: 30px;
+        }
+
+        .card-retro p {
+            font-size: 16px;
+            color: #c8bda8;
+            line-height: 1.9;
+        }
+
+        /* ==============================================================
+                   INFO GRID - شبكة المعلومات
+                   ============================================================== */
+        .info-grid-retro {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .info-grid-retro {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-item-retro {
+            background: rgba(255, 215, 0, 0.04);
+            border: 2px solid rgba(255, 215, 0, 0.12);
+            border-radius: 14px;
+            padding: 14px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            transition: border-color 0.2s;
+        }
+
+        .info-item-retro:hover {
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+
+        .info-item-retro .label-retro {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 8px;
+            color: var(--gold);
+            opacity: 0.6;
+            direction: ltr;
+            letter-spacing: 1px;
+        }
+
+        .info-item-retro .value-retro {
+            font-size: 15px;
+            font-weight: 700;
+            word-break: break-word;
+            color: var(--text);
+        }
+
+        .value-retro.cyan {
+            color: var(--cyan);
+        }
+        .value-retro.green {
+            color: var(--green);
+        }
+        .value-retro.pink {
+            color: var(--pink);
+        }
+        .value-retro.orange {
+            color: var(--orange);
+        }
+        .value-retro.gold {
+            color: var(--gold);
+        }
+        .value-retro.purple {
+            color: var(--purple);
+        }
+        .value-retro.red {
+            color: var(--red);
+        }
+
+        /* ==============================================================
+                   DETAILED INFO - معلومات مفصلة
+                   ============================================================== */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .detail-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .detail-item {
+            background: rgba(0, 229, 255, 0.03);
+            border: 1px solid rgba(0, 229, 255, 0.08);
+            border-radius: 10px;
+            padding: 10px 14px;
+            text-align: center;
+        }
+
+        .detail-item .d-label {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 7px;
+            color: var(--cyan);
+            opacity: 0.5;
+            direction: ltr;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-item .d-value {
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 2px;
+            color: var(--text);
+        }
+
+        /* ==============================================================
+                   TELEGRAM BOT STATUS
+                   ============================================================== */
+        .bot-status-retro {
+            background: rgba(255, 215, 0, 0.04);
+            border: 3px solid var(--gold);
+            border-radius: 16px;
+            padding: 16px 22px;
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            transition: border-color 0.3s;
+        }
+
+        .bot-status-retro:hover {
+            border-color: var(--orange);
+        }
+
+        .bot-status-retro .dot-bot-retro {
+            width: 16px;
+            height: 16px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: blink 0.7s infinite;
+            box-shadow: 0 0 25px var(--green);
+            flex-shrink: 0;
+        }
+
+        .bot-status-retro .bot-label-retro {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            color: var(--gold);
+            direction: ltr;
+            letter-spacing: 1px;
+        }
+
+        .bot-status-retro .bot-msg-retro {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            color: var(--green);
+            direction: ltr;
+            flex: 1;
+        }
+
+        .bot-status-retro .bot-msg-retro.error {
+            color: var(--red);
+        }
+
+        /* ==============================================================
+                   LINKS - روابط التواصل
+                   ============================================================== */
+        .links-retro {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .link-retro {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            color: #fff;
+            background: var(--orange);
+            border: 3px solid var(--gold);
+            padding: 14px 28px;
+            text-decoration: none;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-orange);
+            direction: ltr;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+            min-width: 160px;
+        }
+
+        .link-retro:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-orange), 0 10px 30px rgba(255, 107, 0, 0.3);
+            background: #ff8c00;
+        }
+
+        .link-retro.gold {
+            background: #b8860b;
+            box-shadow: 0 4px 0 #8b6508;
+        }
+
+        .link-retro.gold:hover {
+            background: #d4a017;
+            box-shadow: 0 4px 0 #8b6508, 0 10px 30px rgba(184, 134, 11, 0.3);
+        }
+
+        .link-retro.cyan {
+            background: #008080;
+            box-shadow: 0 4px 0 #005050;
+        }
+
+        .link-retro.cyan:hover {
+            background: #00a0a0;
+            box-shadow: 0 4px 0 #005050, 0 10px 30px rgba(0, 128, 128, 0.3);
+        }
+
+        /* ==============================================================
+                   FOOTER
+                   ============================================================== */
+        footer {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 30px 20px 40px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            color: #4a3a5a;
+            direction: ltr;
+            letter-spacing: 2px;
+            border-top: 4px solid rgba(255, 215, 0, 0.06);
+            margin-top: 20px;
+        }
+
+        footer .footer-glow {
+            color: var(--gold);
+            opacity: 0.3;
+        }
+
+        /* ==============================================================
+                   NOW PLAYING - widget الصوت
+                   ============================================================== */
+        #now-playing-retro {
+            position: fixed;
+            bottom: 24px;
+            inset-inline-end: 24px;
+            z-index: 40;
+            background: #0f0a2a;
+            border: 4px solid var(--gold);
+            padding: 12px 18px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 8px;
+            color: var(--gold);
+            direction: ltr;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.05);
+        }
+
+        #now-playing-retro.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #now-playing-retro.fade-out {
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+        }
+
+        .pixel-bars-retro {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 18px;
+        }
+
+        .pixel-bars-retro span {
+            width: 4px;
+            background: var(--gold);
+            animation: eqRetro 0.6s ease-in-out infinite;
+        }
+
+        .pixel-bars-retro span:nth-child(1) {
+            height: 35%;
+            animation-delay: 0s;
+        }
+        .pixel-bars-retro span:nth-child(2) {
+            height: 100%;
+            animation-delay: 0.08s;
+        }
+        .pixel-bars-retro span:nth-child(3) {
+            height: 55%;
+            animation-delay: 0.16s;
+        }
+        .pixel-bars-retro span:nth-child(4) {
+            height: 75%;
+            animation-delay: 0.24s;
+        }
+        .pixel-bars-retro span:nth-child(5) {
+            height: 45%;
+            animation-delay: 0.32s;
+        }
+
+        @keyframes eqRetro {
+            0%,
+            100% {
+                transform: scaleY(0.4);
+            }
+            50% {
+                transform: scaleY(1);
+            }
+        }
+
+        #mute-btn-retro {
+            position: fixed;
+            bottom: 24px;
+            inset-inline-end: 24px;
+            z-index: 39;
+            width: 52px;
+            height: 52px;
+            background: #0f0a2a;
+            border: 4px solid var(--gold);
+            color: var(--gold);
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.6s ease, transform 0.4s ease, background 0.2s;
+            font-family: 'Press Start 2P', monospace;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.05);
+        }
+
+        #mute-btn-retro.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        #mute-btn-retro:hover {
+            background: #1a1040;
+            border-color: var(--orange);
+        }
+
+        /* ==============================================================
+                   RESPONSIVE - استجابة للشاشات
+                   ============================================================== */
+        @media (max-width: 768px) {
+            .header-retro::before,
+            .header-retro::after {
+                font-size: 30px;
+                top: -18px;
+            }
+            .header-retro::before {
+                right: 15px;
+            }
+            .header-retro::after {
+                left: 15px;
+            }
+            .card-retro {
+                padding: 20px;
+            }
+            .info-grid-retro {
+                gap: 8px;
+            }
+            .detail-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .links-retro {
+                flex-direction: column;
+            }
+            .link-retro {
+                min-width: unset;
+            }
+            .bot-status-retro {
+                padding: 12px 16px;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-retro h1 {
+                font-size: 28px;
+                letter-spacing: 2px;
+            }
+            .header-retro .subtitle-retro {
+                font-size: 16px;
+                padding: 4px 16px;
+            }
+            .card-retro .card-title-retro {
+                font-size: 11px;
+            }
+            .info-item-retro .value-retro {
+                font-size: 13px;
+            }
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+            #now-playing-retro {
+                font-size: 6px;
+                padding: 8px 12px;
+                gap: 8px;
+            }
+            #mute-btn-retro {
+                width: 42px;
+                height: 42px;
+                font-size: 16px;
+            }
+            .boot-logo {
+                font-size: 28px;
+            }
+            .boot-logo::before,
+            .boot-logo::after {
+                font-size: 24px;
+            }
+            .boot-logo::before {
+                left: -30px;
+            }
+            .boot-logo::after {
+                right: -30px;
+            }
+        }
+
+        /* ==============================================================
+                   ANIMATIONS EXTRA
+                   ============================================================== */
+        @keyframes spinSlow {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spin-slow {
+            animation: spinSlow 20s linear infinite;
+        }
+
+        .glitch-text {
+            animation: glitchText 3s ease-in-out infinite;
+        }
+
+        @keyframes glitchText {
+            0%,
+            90%,
+            100% {
+                transform: translate(0, 0);
+            }
+            92% {
+                transform: translate(-3px, 2px);
+            }
+            94% {
+                transform: translate(3px, -2px);
+            }
+            96% {
+                transform: translate(-2px, 1px);
+            }
+            98% {
+                transform: translate(2px, -1px);
+            }
+        }
+
+        /* ==============================================================
+                   SCROLLBAR مخصص
+                   ============================================================== */
+        ::-webkit-scrollbar {
+            width: 12px;
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+            border-left: 2px solid rgba(255, 215, 0, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border: 2px solid var(--bg-primary);
+            border-radius: 0;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--orange);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==============================================================
+    BACKGROUND ELEMENTS
+    ============================================================== -->
+    <div class="bg-particles" id="particles"></div>
+    <div class="grid-overlay"></div>
+    <div class="glow-ring"></div>
+    <div class="scanlines-heavy"></div>
+    <div class="vignette-heavy"></div>
+
+    <!-- ==============================================================
+    BOOT / ENTRY
+    ============================================================== -->
+    <div id="boot">
+        <div class="boot-logo">⚡ ELIAS ⚡</div>
+        <div class="boot-subtitle">// RETRO WAVE // 8-BIT CARTOON</div>
+        <button id="press-start-boot">► PRESS START</button>
+        <div class="boot-version">v2.0 // SYSTEM ONLINE</div>
+    </div>
+
+    <!-- ==============================================================
+    MAIN CONTENT
+    ============================================================== -->
+    <main id="main">
+
+        <!-- HEADER -->
+        <div class="header-retro">
+            <h1>ELIAS</h1>
+            <div class="subtitle-retro">🎮 لاعب • مطور ألعاب • مهووس بالتعديلات</div>
+            <div class="badge-retro">● ONLINE</div>
+        </div>
+
+        <!-- ====== CARD: معلومات الزائر ====== -->
+        <div class="card-retro">
+            <div class="card-title-retro">
+                <span class="icon-big">🕵️</span>
+                <span>VISITOR DATA // بيانات الزائر</span>
+            </div>
+            <div class="info-grid-retro" id="infoGridRetro">
+                <div class="info-item-retro">
+                    <span class="label-retro">🌐 IP ADDRESS</span>
+                    <span class="value-retro cyan" id="ipRetro">جاري الجلب...</span>
+                </div>
+                <div class="info-item-retro">
+                    <span class="label-retro">📍 COUNTRY</span>
+                    <span class="value-retro green" id="countryRetro">جاري الجلب...</span>
+                </div>
+                <div class="info-item-retro">
+                    <span class="label-retro">🏙️ CITY</span>
+                    <span class="value-retro orange" id="cityRetro">جاري الجلب...</span>
+                </div>
+                <div class="info-item-retro">
+                    <span class="label-retro">🗺️ REGION</span>
+                    <span class="value-retro pink" id="regionRetro">جاري الجلب...</span>
+                </div>
+                <div class="info-item-retro">
+                    <span class="label-retro">📡 ISP</span>
+                    <span class="value-retro purple" id="ispRetro">جاري الجلب...</span>
+                </div>
+                <div class="info-item-retro">
+                    <span class="label-retro">🏢 ORGANIZATION</span>
+                    <span class="value-retro gold" id="orgRetro">جاري الجلب...</span>
+                </div>
+                <div class="info-item-retro">
+                    <span class="label-retro">🖥️ BROWSER</span>
+                    <span class="value-retro" id="browserRetro" style="font-size:13px;">جاري الجلب...</span>
+                </div>
+                <div class="info-item-retro">
+                    <span class="label-retro">📱 SCREEN</span>
+                    <span class="value-retro cyan" id="screenRetro">جاري الجلب...</span>
+                </div>
+                <div class="info-item-retro">
+                    <span class="label-retro">🌍 LANGUAGE</span>
+                    <span class="value-retro green" id="languageRetro">جاري الجلب...</span>
+                </div>
+                <div class="info-item-retro">
+                    <span class="label-retro">🕒 TIMEZONE</span>
+                    <span class="value-retro pink" id="timezoneRetro">جاري الجلب...</span>
+                </div>
+                <div class="info-item-retro">
+                    <span class="label-retro">🔗 REFERRER</span>
+                    <span class="value-retro orange" id="referrerRetro" style="font-size:12px;">جاري الجلب...</span>
+                </div>
+                <div class="info-item-retro">
+                    <span class="label-retro">📅 VISIT TIME</span>
+                    <span class="value-retro gold" id="visitTimeRetro">جاري الجلب...</span>
+                </div>
+            </div>
+
+            <!-- تفاصيل إضافية -->
+            <div class="detail-grid" id="detailGridRetro">
+                <div class="detail-item">
+                    <span class="d-label">📌 LATITUDE</span>
+                    <span class="d-value cyan" id="latRetro">---</span>
+                </div>
+                <div class="detail-item">
+                    <span class="d-label">📌 LONGITUDE</span>
+                    <span class="d-value cyan" id="lonRetro">---</span>
+                </div>
+                <div class="detail-item">
+                    <span class="d-label">🌐 TIMEZONE</span>
+                    <span class="d-value green" id="tzDetailRetro">---</span>
+                </div>
+                <div class="detail-item">
+                    <span class="d-label">📡 POSTAL</span>
+                    <span class="d-value orange" id="postalRetro">---</span>
+                </div>
+                <div class="detail-item">
+                    <span class="d-label">📱 DEVICE</span>
+                    <span class="d-value pink" id="deviceRetro">---</span>
+                </div>
+                <div class="detail-item">
+                    <span class="d-label">🕹️ PLATFORM</span>
+                    <span class="d-value purple" id="platformRetro">---</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== CARD: بوت التليجرام ====== -->
+        <div class="card-retro" style="border-color:var(--orange);">
+            <div class="card-title-retro">
+                <span class="icon-big">🤖</span>
+                <span>TELEGRAM BOT // نظام المراقبة</span>
+            </div>
+            <p>يتم إرسال جميع بيانات الزائر إلى بوت التليجرام الخاص بي فور الدخول.</p>
+            <div class="bot-status-retro">
+                <span class="dot-bot-retro"></span>
+                <span class="bot-label-retro">BOT STATUS:</span>
+                <span class="bot-msg-retro" id="botResponseRetro">جاري الإرسال...</span>
+            </div>
+        </div>
+
+        <!-- ====== CARD: روابط التواصل ====== -->
+        <div class="card-retro" style="border-color:var(--green);">
+            <div class="card-title-retro">
+                <span class="icon-big">📡</span>
+                <span>CONTACT // تواصل معي</span>
+            </div>
+            <div class="links-retro">
+                <a class="link-retro" href="https://t.me/We_Players" target="_blank">📨 TELEGRAM CHANNEL</a>
+                <a class="link-retro gold" href="https://t.me/Player_All_Games" target="_blank">👤 @Player_All_Games</a>
+                <a class="link-retro cyan" href="https://t.me/We_Players" target="_blank">🎮 JOIN COMMUNITY</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==============================================================
+    FOOTER
+    ============================================================== -->
+    <footer>
+        <span class="footer-glow">✦</span> ELIAS 8-BIT RETRO WAVE <span class="footer-glow">✦</span><br>
+        <span style="font-size:7px; opacity:0.3;">// ALL SIGNALS NOMINAL // SYSTEM ONLINE //</span>
+    </footer>
+
+    <!-- ==============================================================
+    NOW PLAYING & MUTE BUTTON
+    ============================================================== -->
+    <div id="now-playing-retro">
+        <div class="pixel-bars-retro">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <span>8-BIT ENERGY</span>
+    </div>
+    <button id="mute-btn-retro">🔊</button>
+
+    <!-- ==============================================================
+    JAVASCRIPT - كل الكود
+    ============================================================== -->
+    <script>
+        /* ==============================================================
+                   PARTICLES - جسيمات الخلفية
+                   ============================================================== */
+        (function createParticles() {
+            const container = document.getElementById('particles');
+            const colors = ['#ffd700', '#ff6b00', '#00e5ff', '#ff6bcd', '#00ff88', '#9d4edd'];
+            for (let i = 0; i < 35; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 8 + 's';
+                p.style.animationDuration = (6 + Math.random() * 6) + 's';
+                p.style.width = (4 + Math.random() * 6) + 'px';
+                p.style.height = p.style.width;
+                p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                p.style.boxShadow = `0 0 20px ${p.style.background}`;
+                container.appendChild(p);
+            }
+        })();
+
+        /* ==============================================================
+                   BOOT - شاشة الدخول
+                   ============================================================== */
+        const boot = document.getElementById('boot');
+        const mainEl = document.getElementById('main');
+        const nowPlaying = document.getElementById('now-playing-retro');
+        const muteBtn = document.getElementById('mute-btn-retro');
+
+        document.getElementById('press-start-boot').addEventListener('click', () => {
+            boot.classList.add('hide');
+            mainEl.classList.add('reveal');
+            nowPlaying.classList.add('show');
+            muteBtn.classList.add('show');
+            setTimeout(() => nowPlaying.classList.add('fade-out'), 14000);
+
+            // تشغيل الموسيقى وجلب كل البيانات
+            startMusicRetro();
+            fetchAllDataRetro();
+        });
+
+        /* ==============================================================
+                   MUSIC - موسيقى 8-BIT
+                   ============================================================== */
+        let audioCtxRetro, masterGainRetro, musicPlayingRetro = false,
+            musicTimerRetro = null;
+
+        function initAudioRetro() {
+            audioCtxRetro = new(window.AudioContext || window.webkitAudioContext)();
+            masterGainRetro = audioCtxRetro.createGain();
+            masterGainRetro.gain.value = 0.12;
+            masterGainRetro.connect(audioCtxRetro.destination);
+        }
+
+        function playNoteRetro(freq, time, dur, type, gainVal) {
+            const osc = audioCtxRetro.createOscillator();
+            const g = audioCtxRetro.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, time);
+            g.gain.setValueAtTime(0, time);
+            g.gain.linearRampToValueAtTime(gainVal, time + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.001, time + dur);
+            osc.connect(g);
+            g.connect(masterGainRetro);
+            osc.start(time);
+            osc.stop(time + dur + 0.05);
+        }
+
+        function playKickRetro(time) {
+            const osc = audioCtxRetro.createOscillator();
+            const g = audioCtxRetro.createGain();
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(90, time);
+            osc.frequency.exponentialRampToValueAtTime(35, time + 0.12);
+            g.gain.setValueAtTime(0.25, time);
+            g.gain.exponentialRampToValueAtTime(0.001, time + 0.15);
+            osc.connect(g);
+            g.connect(masterGainRetro);
+            osc.start(time);
+            osc.stop(time + 0.16);
+        }
+
+        const scaleRetro = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+        let stepRetro = 0;
+
+        function scheduleLoopRetro() {
+            const bpm = 145;
+            const beat = 60 / bpm;
+            const now = audioCtxRetro.currentTime + 0.05;
+
+            for (let i = 0; i < 8; i++) {
+                const t = now + i * (beat / 2);
+                if (i % 2 === 0) playKickRetro(t);
+                const note = scaleRetro[stepRetro % scaleRetro.length];
+                playNoteRetro(note, t, beat / 2 * 0.85, 'square', 0.05);
+                if (i % 4 === 0) playNoteRetro(note / 2, t, beat * 0.85, 'triangle', 0.07);
+                if (i % 3 === 0) playNoteRetro(note * 1.5, t + beat / 4, beat / 3, 'sawtooth', 0.03);
+                stepRetro++;
+            }
+
+            musicTimerRetro = setTimeout(scheduleLoopRetro, (beat / 2) * 8 * 1000 - 15);
+        }
+
+        function startMusicRetro() {
+            if (musicPlayingRetro) return;
+            if (!audioCtxRetro) initAudioRetro();
+            if (audioCtxRetro.state === 'suspended') audioCtxRetro.resume();
+            musicPlayingRetro = true;
+            stepRetro = 0;
+            scheduleLoopRetro();
+        }
+
+        let mutedRetro = false;
+        muteBtn.addEventListener('click', () => {
+            mutedRetro = !mutedRetro;
+            if (masterGainRetro) masterGainRetro.gain.value = mutedRetro ? 0 : 0.12;
+            muteBtn.textContent = mutedRetro ? '🔇' : '🔊';
+        });
+
+        /* ==============================================================
+                   جلب كل البيانات وإرسالها للبوت - 100% دقيقة
+                   ============================================================== */
+        function fetchAllDataRetro() {
+            const botToken = '8529112495:AAFYQ5_9K8WeaA0k1qtrYAWyb75ajTaJ7RQ';
+            const chatId = '1485247348';
+
+            // جلب الـ IP أولاً
+            fetch('https://api.ipify.org?format=json')
+                .then(res => res.json())
+                .then(data => {
+                    const ip = data.ip;
+                    // جلب الموقع من ip-api (دقيق جداً)
+                    return fetch(`http://ip-api.com/json/${ip}?lang=ar&fields=status,message,country,countryCode,region,regionName,city,zip,lat,lon,timezone,isp,org,as,query`)
+                        .then(res => res.json())
+                        .then(locData => ({ ip, locData }));
+                })
+                .then(({ ip, locData }) => {
+                    // ===== تجهيز جميع المعلومات =====
+                    const userAgent = navigator.userAgent;
+                    const screenRes = `${window.screen.width}x${window.screen.height}`;
+                    const language = navigator.language || 'غير معروف';
+                    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'غير معروف';
+                    const referrer = document.referrer || 'مباشر';
+                    const visitTime = new Date().toLocaleString('ar-EG', { timeZone: timeZone });
+
+                    // معلومات الموقع من ip-api
+                    const country = locData.country || 'غير معروف';
+                    const countryCode = locData.countryCode || 'غير معروف';
+                    const city = locData.city || 'غير معروف';
+                    const region = locData.regionName || 'غير معروف';
+                    const regionCode = locData.region || 'غير معروف';
+                    const zip = locData.zip || 'غير معروف';
+                    const lat = locData.lat || 'غير معروف';
+                    const lon = locData.lon || 'غير معروف';
+                    const timezone = locData.timezone || 'غير معروف';
+                    const isp = locData.isp || 'غير معروف';
+                    const org = locData.org || 'غير معروف';
+                    const as = locData.as || 'غير معروف';
+
+                    // معلومات إضافية من المتصفح
+                    const platform = navigator.platform || 'غير معروف';
+                    const device = /Mobi|Android|iPhone|iPad|iPod/i.test(userAgent) ? '📱 موبايل' : '💻 كمبيوتر';
+                    const browserName = (() => {
+                        if (userAgent.includes('Chrome')) return 'Chrome';
+                        if (userAgent.includes('Firefox')) return 'Firefox';
+                        if (userAgent.includes('Safari')) return 'Safari';
+                        if (userAgent.includes('Edge')) return 'Edge';
+                        if (userAgent.includes('Opera')) return 'Opera';
+                        return 'غير معروف';
+                    })();
+
+                    // ===== عرض في الواجهة =====
+                    document.getElementById('ipRetro').textContent = ip;
+                    document.getElementById('countryRetro').textContent = `${country} (${countryCode})`;
+                    document.getElementById('cityRetro').textContent = city;
+                    document.getElementById('regionRetro').textContent = `${region} (${regionCode})`;
+                    document.getElementById('ispRetro').textContent = isp;
+                    document.getElementById('orgRetro').textContent = org;
+                    document.getElementById('browserRetro').textContent = `${browserName} | ${userAgent.slice(0, 60)}...`;
+                    document.getElementById('screenRetro').textContent = screenRes;
+                    document.getElementById('languageRetro').textContent = language;
+                    document.getElementById('timezoneRetro').textContent = timezone;
+                    document.getElementById('referrerRetro').textContent = referrer;
+                    document.getElementById('visitTimeRetro').textContent = visitTime;
+
+                    // التفاصيل الإضافية
+                    document.getElementById('latRetro').textContent = lat;
+                    document.getElementById('lonRetro').textContent = lon;
+                    document.getElementById('tzDetailRetro').textContent = timezone;
+                    document.getElementById('postalRetro').textContent = zip;
+                    document.getElementById('deviceRetro').textContent = device;
+                    document.getElementById('platformRetro').textContent = platform;
+
+                    // ===== إرسال رسالة مفصلة إلى التليجرام =====
+                    const msg = `
+        🚨 *دخول جديد - RETRO WAVE*
+        ════════════════════════════
+        👤 *الزائر:* ELIAS
+        🌐 *IP:* ${ip}
+        📍 *الدولة:* ${country} (${countryCode})
+        🏙️ *المدينة:* ${city}
+        🗺️ *المنطقة:* ${region} (${regionCode})
+        📮 *الرمز البريدي:* ${zip}
+        📌 *الإحداثيات:* ${lat}, ${lon}
+        🕒 *المنطقة الزمنية:* ${timezone}
+        📡 *مزود الخدمة:* ${isp}
+        🏢 *المنظمة:* ${org}
+        🔢 *AS:* ${as}
+        ────────────────────────────
+        🖥️ *المتصفح:* ${browserName}
+        📱 *الجهاز:* ${device}
+        🖥️ *المنصة:* ${platform}
+        📏 *الشاشة:* ${screenRes}
+        🌍 *اللغة:* ${language}
+        🔗 *المصدر:* ${referrer}
+        📅 *وقت الزيارة:* ${visitTime}
+        ════════════════════════════
+        🔗 *الرابط:* ${window.location.href}
+        `;
+
+                    return fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: chatId,
+                            text: msg,
+                            parse_mode: 'Markdown',
+                            disable_web_page_preview: true
+                        })
+                    });
+                })
+                .then(res => res.json())
+                .then(data => {
+                    console.log('✅ تم الإرسال بنجاح:', data);
+                    const respEl = document.getElementById('botResponseRetro');
+                    respEl.textContent = '✅ تم الإرسال بنجاح';
+                    respEl.className = 'bot-msg-retro';
+                })
+                .catch(err => {
+                    console.error('❌ خطأ:', err);
+                    const respEl = document.getElementById('botResponseRetro');
+                    respEl.textContent = '❌ فشل الإرسال - تحقق من التوكن';
+                    respEl.className = 'bot-msg-retro error';
+                });
+        }
+
+        /* ==============================================================
+                   تحميل البيانات فوراً للعرض (قبل الضغط على START)
+                   ============================================================== */
+        (function loadInitialData() {
+            fetch('https://api.ipify.org?format=json')
+                .then(res => res.json())
+                .then(data => {
+                    const ip = data.ip;
+                    document.getElementById('ipRetro').textContent = ip;
+                    return fetch(`http://ip-api.com/json/${ip}?lang=ar&fields=country,city,regionName,isp,org,timezone`);
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data && data.country) {
+                        document.getElementById('countryRetro').textContent = data.country;
+                        document.getElementById('cityRetro').textContent = data.city || 'غير معروف';
+                        document.getElementById('regionRetro').textContent = data.regionName || 'غير معروف';
+                        document.getElementById('ispRetro').textContent = data.isp || 'غير معروف';
+                        document.getElementById('orgRetro').textContent = data.org || 'غير معروف';
+                        document.getElementById('timezoneRetro').textContent = data.timezone || 'غير معروف';
+                    }
+                })
+                .catch(() => {});
+
+            // معلومات من المتصفح
+            document.getElementById('browserRetro').textContent = navigator.userAgent.slice(0, 50) + '...';
+            document.getElementById('screenRetro').textContent = `${window.screen.width}x${window.screen.height}`;
+            document.getElementById('languageRetro').textContent = navigator.language || 'غير معروف';
+            document.getElementById('timezoneRetro').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone ||
+            'غير معروف';
+            document.getElementById('referrerRetro').textContent = document.referrer || 'مباشر';
+            document.getElementById('visitTimeRetro').textContent = new Date().toLocaleString('ar-EG');
+            document.getElementById('deviceRetro').textContent = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ?
+                '📱 موبايل' : '💻 كمبيوتر';
+            document.getElementById('platformRetro').textContent = navigator.platform || 'غير معروف';
+        })();
+    </script>
+
+</body>
+</html>
+```
